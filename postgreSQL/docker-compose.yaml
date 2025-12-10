@@ -1,0 +1,18 @@
+networks:
+  backend-network:
+    external: true
+    name: "${BACKEND_NETWORK_NAME}"
+
+services:
+  # Postgres DB Server
+  postgres:
+    image: ${DB_IMAGE}
+    container_name: ${COMPOSE_PROJECT_NAME}
+    restart: always
+    ports:
+      - ${PORT}:5432
+    environment:
+      POSTGRES_USER: "${POSTGRES_USER}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD}"
+    networks:
+      - backend-network

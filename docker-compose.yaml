@@ -1,0 +1,21 @@
+networks:
+  backend-network:
+    external: true
+    name: "${BACKEND_NETWORK_NAME}"
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: go-api
+    volumes:
+      - ./config:/app/config
+    logging:
+      driver:
+        "json-file"
+    ports:
+      - 9991:8080
+    restart: unless-stopped
+    networks:
+      - backend-network
